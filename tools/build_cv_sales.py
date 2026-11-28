@@ -28,7 +28,7 @@ PROFILE = (
     "role, using an engineering background to understand customer needs."
 )
 EXPERIENCE = [
-    ("Amey Consulting, Manchester", "Graduate Electrical Engineer, Highway and Street Lighting", "Sep 2026 to present", [
+    ("Amey Consulting, Manchester", "Electrical Engineer, Highway and Street Lighting", "", [
         "Take client lighting proposals from first brief to final deliverable, acting as the client's technical point of "
         "contact and resolving queries on scope, site area and requirements.",
         "Translate client needs into compliant designs, assigning M, C and P lighting classes to BS 5489-1 and running "
@@ -41,7 +41,7 @@ EXPERIENCE = [
         "Gather utility records and site information up front so proposals are right first time, saving clients "
         "redesign costs and delays.",
     ]),
-    ("Renishaw plc, Wotton-under-Edge", "Electronics Engineer (placement year), Encoder Products Division", "2024 to 2025", [
+    ("Renishaw plc, Wotton-under-Edge", "Electronics Engineer (industrial placement), Encoder Products Division", "", [
         "Helped customers select the right product for their application, reviewing their requirements and specifying "
         "the best RESOLUTE readhead configuration, from linear or rotary scale to serial interface and cable length and sizing.",
         "Recommended alternative Renishaw encoders where they suited the application better and introduced add-ons such "
@@ -55,11 +55,15 @@ EXPERIENCE = [
         "for a lead photonics engineer and encoder cable assemblies turned round in one week for a US university "
         "running vacuum testing for space applications.",
     ]),
+    ("Best-One convenience store, Knuzden", "Store Manager", "", [
+        "Ran the store day to day with full responsibility for opening, closing and customer service.",
+        "Trained and supervised staff, built rotas and shift schedules, ordered stock and managed supplier relationships.",
+    ]),
 ]
 LEADERSHIP = [
     "<b>Team Lead, Early Careers Network Challenge</b>, Renishaw: surveyed early-career staff, used the results to "
-    "shape an engagement proposal and pitched it to a senior judging panel, placing 2nd of 8. The ECN committee "
-    "followed up to take the ideas forward.",
+    "shape an engagement proposal and pitched it to a senior judging panel. The ECN committee followed up to take "
+    "the ideas forward.",
     "<b>Mentor, GEEP</b>, Royal Academy of Engineering: one-to-one career guidance for an engineering student from "
     "an under-represented background.",
     "<b>STEM Ambassador</b>, Renishaw: delivered engineering demonstrations and supported careers talks for visiting "
@@ -79,7 +83,7 @@ def build():
     s += heading("Profile") + [Paragraph(PROFILE, base)]
     s += heading("Professional experience")
     for org, role, when, pts in EXPERIENCE:
-        s += [Paragraph(f"<b>{org}</b> &nbsp;|&nbsp; {when}", role_s), Paragraph(role, sub_s)] + bullets(pts) + [Spacer(1, 4)]
+        s += [Paragraph(f"<b>{org}</b>" + (f" &nbsp;|&nbsp; {when}" if when else ""), role_s), Paragraph(role, sub_s)] + bullets(pts) + [Spacer(1, 4)]
     s += heading("Leadership and representation") + bullets(LEADERSHIP)
     s += heading("Education") + [Paragraph(EDUCATION, role_s)]
     doc.build(s)

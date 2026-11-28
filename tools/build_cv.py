@@ -99,8 +99,8 @@ LEADERSHIP = [
     "from every course in the school in meetings with academic staff and faculty leadership, from day-to-day "
     "course concerns to serious matters. Also <b>Student Rep</b> for Electrical and Electronic Engineering.",
     "<b>STEM Ambassador</b>, Renishaw: engineering demonstrations and careers talks for visiting school groups.",
-    "<b>Early Careers Network Challenge</b>, Renishaw: placed 2nd of 8 teams; designed the engagement "
-    "survey and presented the events plan to a judging panel.",
+    "<b>Team Lead, Early Careers Network Challenge</b>, Renishaw: designed the engagement survey and pitched "
+    "the plan to a senior judging panel; the network followed up to take the ideas forward.",
 ]
 SKILLS = [
     ("CAD and PCB", "Zuken CR-8000, Altium Designer, Proteus, Fusion 360, AutoCAD"),

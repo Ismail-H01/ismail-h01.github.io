@@ -151,7 +151,7 @@ def test_mobile_menu(mobile):
 
 
 def test_mobile_tap_targets(mobile):
-    small = mobile.evaluate("""() => [...document.querySelectorAll('.btn, .icon-btn, .skill, .links a')]
+    small = mobile.evaluate("""() => [...document.querySelectorAll('.btn, .icon-btn, .skill, .links a, .copy-ic')]
         .filter(e => e.offsetParent !== null).map(e => e.getBoundingClientRect()).filter(r => r.height < 32).length""")
     assert small == 0
 

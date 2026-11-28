@@ -11,9 +11,9 @@ SRC = open(os.path.join(ROOT, "sales", "index.html"), encoding="utf-8").read()
 TEXT = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", "", SRC))))
 
 MUST = [
-    "First Class", "MIET", "Amey Consulting", "Renishaw", "Graduate Electrical Engineer",
+    "First Class", "MIET", "Amey Consulting", "Renishaw", "Electrical Engineer moving into", "Store Manager",
     "sales and account management", "RESOLUTE", "ATOM and TONiC", "Advanced Diagnostic Tool",
-    "negotiated a budget extension", "business case", "2nd of 8", "Team lead", "GEEP",
+    "negotiated a budget extension", "business case", "taken forward", "Team lead", "GEEP",
     "School Representative", "STEM Ambassador", "Open to relocation", "Best-One",
 ]
 # Patterns for internal or personal details that must never reach a public page. Written as general
@@ -23,12 +23,26 @@ NEVER = [
     r"\b\d+\s+test\s+jigs?\b",          # production equipment counts
     r"\b(best|biggest)[- ]selling\b",     # internal sales rankings
     r"\b07\d{3}\s?\d{3}\s?\d{3}\b",     # UK mobile numbers
+    r"\b(2nd|second)\b",                 # competition placing (Ismail asked for this to go)
+    r"\bGraduate Electrical\b",           # shown as "Electrical Engineer"
+    r"\bSales Assistant\b",               # role was Store Manager
 ]
 
 
 @pytest.mark.parametrize("needle", MUST)
 def test_sales_fact_present(needle):
     assert needle in TEXT, needle
+
+
+def test_no_dates_on_page():
+    body = TEXT.split("\u00a9")[0]              # footer copyright year excluded
+    assert not re.search(r"\b(19|20)\d{2}\b", body), re.findall(r"\b(?:19|20)\d{2}\b", body)
+
+
+def test_several_outcomes_per_role():
+    for rid in ("x-amey", "x-renishaw", "x-retail"):
+        block = SRC.split(f'id="{rid}"')[1].split("</li>\n        <li class=\"t-item")[0]
+        assert block.count("<li>") >= 4 if rid != "x-amey" else block.count("<li>") >= 7
 
 
 @pytest.mark.parametrize("pattern", NEVER)
@@ -59,7 +73,8 @@ def test_sales_cv_pdf():
     r = PdfReader(os.path.join(ROOT, "assets/docs/Ismail-Hussain-CV-Sales.pdf"))
     assert len(r.pages) == 1
     t = re.sub(r"\s+", " ", r.pages[0].extract_text())
-    for n in ["Ismail Hussain", "First Class", "MIET", "budget extension", "RESOLUTE", "Team Lead"]:
+    assert not re.search(r"\b(19|20)\d{2}\b", t), "no dates on the sales CV"
+    for n in ["Ismail Hussain", "First Class", "MIET", "budget extension", "RESOLUTE", "Team Lead", "Store Manager"]:
         assert n in t, n
     for pat in NEVER:
         assert not re.search(pat, t, re.I), pat

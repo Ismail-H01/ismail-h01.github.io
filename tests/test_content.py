@@ -16,7 +16,7 @@ MUST_HAVE = [
     "School Rep", "Engineering and Physical Sciences", "Student Rep", "Electrical and Electronic Engineering",
     "GEEP", "Royal Academy of Engineering", "STEM Ambassador", "Early Careers Network Challenge",
     "Amey Consulting", "Graduate Electrical Engineer", "Renishaw", "MACCS+", "EE3PEC", "92", "83 passed",
-    "5.02 V", "12 kV", "2nd of 8", "End-to-end",
+    "5.02 V", "12 kV", "taken forward", "End-to-end",
     "Section 278", "Section 38", "Highways Act 1980", "BS 5489-1", "BS EN 13201-2", "Lighting Reality",
     "Ordnance Survey", "stats packs", "School of Engineering and Physical Sciences",
     "faculty leadership", "0402",
@@ -26,7 +26,7 @@ SECTIONS = ["about", "work", "experience", "skills", "leadership", "contact"]
 REMOVED = [
     "I design, build and test electronics", "Habits that show up", "How I work",
     "tests in the final year project validation plan", "ESD contact discharge sweep carried out",
-    "40-hour C programming", "Leadership and community",
+    "40-hour C programming", "Leadership and community", "2nd of 8",
 ]
 # Confidential or unverified material that must not reach the public page.
 FORBIDDEN = ["confidential", "password", "TODO", "lorem", "ipsum", "undefined", "NaN"]
